@@ -19,7 +19,7 @@ import {
   generateWebsiteSchema,
 } from "@/lib/seo-schema";
 import { FAQS, SEO_KEYWORDS, SITE } from "@/lib/constants";
-import { getCars } from "@/lib/cars";
+import { getCars, toSummary } from "@/lib/cars";
 
 const faqSchema = generateFAQSchema(FAQS);
 const serviceSchema = generateServiceSchema();
@@ -30,10 +30,10 @@ const homePageSchema = generateHomePageSchema();
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Gebrauchtwagen & Jahreswagen | Autocenter Kaddoura Wuppertal",
+    absolute: "Volvo-Jahreswagen & Gebrauchtwagen in Wuppertal | Autocenter Kaddoura",
   },
   description:
-    "Autocenter Kaddoura in Wuppertal: geprüfte Gebrauchtwagen und Jahreswagen, faire Inzahlungnahme, Probefahrt, Zulassung und persönliche Beratung. Jetzt Fahrzeug finden.",
+    "Autocenter Kaddoura in Wuppertal-Elberfeld: junge Volvo-Jahreswagen und geprüfte Gebrauchtwagen, faire Inzahlungnahme, Probefahrt, Zulassung und persönliche Beratung seit 2000.",
   keywords: [...SEO_KEYWORDS],
   alternates: { canonical: SITE.url },
   openGraph: {
@@ -68,7 +68,7 @@ export default async function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }} />
       <Hero />
       <CarGallery
-        initialCars={inventory.cars.slice(0, 6)}
+        initialCars={inventory.cars.slice(0, 6).map(toSummary)}
         initialTotal={inventory.total}
       />
       <About />

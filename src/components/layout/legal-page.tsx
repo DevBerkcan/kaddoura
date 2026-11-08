@@ -26,11 +26,11 @@ export function LegalPage({ eyebrow, title, html, children }: LegalPageProps) {
         <div className="bg-white rounded-2xl p-8 sm:p-12 text-brand-tertiary">
           {html ? (
             <div
-              className="prose prose-sm max-w-none"
+              className="prose prose-sm max-w-none [overflow-wrap:anywhere]"
               dangerouslySetInnerHTML={{ __html: html }}
             />
           ) : (
-            <div className="prose prose-sm max-w-none">{children}</div>
+            <div className="prose prose-sm max-w-none [overflow-wrap:anywhere]">{children}</div>
           )}
         </div>
       </div>

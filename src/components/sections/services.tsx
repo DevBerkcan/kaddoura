@@ -59,7 +59,7 @@ export function Services() {
             <MagneticButton href="/leistungen" variant="secondary">
               Alle Leistungen im Detail
             </MagneticButton>
-            <MagneticButton href="/#kontakt" variant="primary">
+            <MagneticButton href="/kontakt" variant="primary">
               Service zum Fahrzeugkauf anfragen
             </MagneticButton>
           </div>

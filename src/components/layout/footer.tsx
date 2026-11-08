@@ -7,7 +7,7 @@ const quickLinks = [
   { label: "Fahrzeuge", href: "/fahrzeuge" },
   { label: "Leistungen", href: "/leistungen" },
   { label: "Ratgeber", href: "/wissen" },
-  { label: "Kontakt", href: "/#kontakt" },
+  { label: "Kontakt & Anfahrt", href: "/kontakt" },
 ];
 
 const legalLinks = [
@@ -42,9 +42,9 @@ export function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="font-display text-xs font-bold text-brand-neutral/70 tracking-wider uppercase mb-4 ">
+            <h2 className="font-display text-xs font-bold text-brand-neutral/70 tracking-wider uppercase mb-4 ">
               Schnellzugriff
-            </h4>
+            </h2>
             {quickLinks.map((link) => (
               <Link
                 key={link.label}
@@ -58,19 +58,35 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="font-display text-xs font-bold text-brand-neutral/70 tracking-wider uppercase mb-4 ">
+            <h2 className="font-display text-xs font-bold text-brand-neutral/70 tracking-wider uppercase mb-4 ">
               Kontakt
-            </h4>
-            <p className="font-body text-[13px] text-brand-neutral/70 leading-relaxed ">
+            </h2>
+            <address className="not-italic font-body text-[13px] text-brand-neutral/70 leading-relaxed ">
+              {SITE.legalName}
+              <br />
               {SITE.address.street}
               <br />
               {SITE.address.zip} {SITE.address.city}
-            </p>
+            </address>
+            <a
+              href={SITE.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block font-body text-[13px] font-semibold text-brand-primary mt-1.5 hover:underline"
+            >
+              Route planen
+            </a>
             <a
               href={`tel:${SITE.phone}`}
               className="block font-body text-[13px] text-brand-neutral/70 mt-2 hover:text-brand-primary transition-colors "
             >
               {SITE.phone}
+            </a>
+            <a
+              href="tel:+492022443611"
+              className="block font-body text-[13px] text-brand-neutral/70 mt-1 hover:text-brand-primary transition-colors "
+            >
+              {SITE.phoneLandline}
             </a>
             <a
               href={`mailto:${SITE.email}`}
@@ -82,9 +98,9 @@ export function Footer() {
 
           {/* Hours */}
           <div>
-            <h4 className="font-display text-xs font-bold text-brand-neutral/70 tracking-wider uppercase mb-4 ">
+            <h2 className="font-display text-xs font-bold text-brand-neutral/70 tracking-wider uppercase mb-4 ">
               Öffnungszeiten
-            </h4>
+            </h2>
             <p className="font-body text-[13px] text-brand-neutral/70 leading-loose ">
               Mo–Fr: {SITE.hours.weekdays}
               <br />

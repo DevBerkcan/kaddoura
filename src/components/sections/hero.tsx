@@ -6,7 +6,6 @@ import Image from "next/image";
 import { ChevronDown, ArrowRight, Star } from "lucide-react";
 import { ParticleCanvas } from "@/components/three/particle-canvas";
 import { MagneticButton } from "@/components/motion/magnetic-button";
-import { Eyebrow } from "@/components/ui/eyebrow";
 import { useCounter } from "@/hooks/use-counter";
 import { IMAGES, STATS } from "@/lib/constants";
 
@@ -26,6 +25,15 @@ const fadeUp = {
     filter: "blur(0px)",
     scale: 1,
     transition: { duration: 1, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+/** Für H1 und Einleitung: Bewegung ohne Ausblenden, damit der Text sofort sichtbar ist. */
+const slideUpVisible = {
+  hidden: { y: 24 },
+  visible: {
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
@@ -62,8 +70,9 @@ export function Hero() {
 
       {/* Volvo XC90 — large, right-aligned */}
       <motion.div
-        initial={{ opacity: 0, x: 80, scale: 0.95 }}
-        animate={{ opacity: 1, x: 0, scale: 1 }}
+        // Ohne Opacity-0-Start: das Bild ist ab dem ersten Paint sichtbar (LCP).
+        initial={{ x: 80, scale: 0.95 }}
+        animate={{ x: 0, scale: 1 }}
         transition={{ duration: 1.4, delay: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="absolute right-[-8%] bottom-[-5%] w-[65%] h-[85%] z-[1]"
       >
@@ -96,7 +105,7 @@ export function Hero() {
         className="relative z-[4] max-w-[1200px] mx-auto px-6 sm:px-10 w-full pt-36 pb-24"
       >
         <motion.h1
-          variants={fadeUp}
+          variants={slideUpVisible}
           className="font-display font-extrabold text-brand-tertiary leading-[1.04] mt-3 max-w-[900px]"
           style={{ fontSize: "clamp(42px, 5.4vw, 72px)" }}
         >
@@ -108,20 +117,21 @@ export function Hero() {
         </motion.h1>
 
         <motion.p
-          variants={fadeUp}
+          variants={slideUpVisible}
           className="font-body text-[var(--text-muted)] max-w-[560px] leading-[1.6] mt-5 mb-8"
           style={{ fontSize: "clamp(14px, 1.4vw, 16px)" }}
         >
-          Seit über 25 Jahren Ihr verlässlicher Partner für hochwertige Jahres-
-          und Gebrauchtwagen – mit persönlichem Service, fairer Inzahlungnahme
-          und Probefahrt direkt vor Ort.
+          Das Autocenter Kaddoura in Wuppertal-Elberfeld ist seit über 25 Jahren
+          Ihr Partner für junge Volvo-Jahreswagen und hochwertige Gebrauchtwagen –
+          mit persönlichem Service, fairer Inzahlungnahme und Probefahrt direkt
+          vor Ort.
         </motion.p>
 
         <motion.div variants={fadeUp} className="flex gap-3.5 flex-wrap">
           <MagneticButton href="/fahrzeuge" variant="inverted">
             Aktuelle Fahrzeuge ansehen <ArrowRight size={15} />
           </MagneticButton>
-          <MagneticButton href="/#kontakt" variant="ghost">
+          <MagneticButton href="/kontakt" variant="ghost">
             Probefahrt / Termin vereinbaren
           </MagneticButton>
         </motion.div>
@@ -162,7 +172,7 @@ export function Hero() {
         </motion.div>
 
         {/* Animated counters */}
-        <motion.div variants={fadeUp} className="flex gap-12 mt-12">
+        <motion.div variants={fadeUp} className="flex flex-wrap gap-x-12 gap-y-6 mt-12">
           {STATS.map((stat) => (
             <AnimatedStat
               key={stat.label}

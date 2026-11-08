@@ -71,7 +71,7 @@ export function FAQ() {
           <p className="font-body text-sm text-brand-neutral mb-4">
             Ihre Frage war nicht dabei?
           </p>
-          <MagneticButton href="/#kontakt" variant="secondary">
+          <MagneticButton href="/kontakt" variant="secondary">
             Frage direkt an Autocenter Kaddoura stellen
           </MagneticButton>
         </div>

@@ -99,7 +99,7 @@ export function HowItWorks() {
         {/* CTA */}
         <Reveal delay={0.35}>
           <div className="mt-12 flex justify-center">
-            <MagneticButton href="/#kontakt" variant="primary">
+            <MagneticButton href="/kontakt" variant="primary">
               Probefahrt in Wuppertal vereinbaren
             </MagneticButton>
           </div>

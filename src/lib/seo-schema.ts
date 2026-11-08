@@ -1,8 +1,28 @@
-import { CAR_HIGHLIGHTS, SERVICES, SITE, TEAM } from "./constants";
+import { SERVICES, SITE, TEAM } from "./constants";
+import type { VehicleDetail } from "./cars";
 
-const dealerId = `${SITE.url}/#autodealer`;
+/** Stabile Entity-IDs. Nicht ändern, da externe Systeme sie referenzieren können. */
+export const dealerId = `${SITE.url}/#autodealer`;
 const websiteId = `${SITE.url}/#website`;
 const homePageId = `${SITE.url}/#webpage`;
+
+const dealerRef = { "@id": dealerId };
+
+const postalAddress = {
+  "@type": "PostalAddress",
+  streetAddress: SITE.address.street,
+  addressLocality: SITE.address.city,
+  addressRegion: "Nordrhein-Westfalen",
+  postalCode: SITE.address.zip,
+  addressCountry: "DE",
+};
+
+/**
+ * Serialisiert JSON-LD sicher für `<script>`-Tags. `<` wird maskiert, damit
+ * externe Daten (z. B. Fahrzeugbeschreibungen) kein HTML einschleusen können.
+ */
+export const toJsonLd = (data: unknown) =>
+  JSON.stringify(data).replace(/</g, "\\u003c");
 
 export const generateOrganizationSchema = () => ({
   "@context": "https://schema.org",
@@ -11,39 +31,30 @@ export const generateOrganizationSchema = () => ({
   name: SITE.name,
   alternateName: SITE.legalName,
   legalName: SITE.legalName,
-  description: SITE.description,
+  description: `${SITE.brandRelation} ${SITE.description}`,
   url: SITE.url,
-  logo: `${SITE.url}/Logo_neu-remove.png`,
+  logo: `${SITE.url}${SITE.logo}`,
   image: [
     `${SITE.url}/ueber-uns.jpg`,
     `${SITE.url}/1767029764837-hero-no-logo.png`,
   ],
   telephone: SITE.phone,
+  faxNumber: SITE.fax,
   email: SITE.email,
   foundingDate: String(SITE.foundingYear),
   founder: {
     "@type": "Person",
     name: "Ahmad Kaddoura",
   },
-  sameAs: [
-    SITE.instagram,
-    SITE.mobileDeUrl,
-    SITE.kleinanzeigenUrl,
-  ],
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SITE.address.street,
-    addressLocality: SITE.address.city,
-    addressRegion: "Nordrhein-Westfalen",
-    postalCode: SITE.address.zip,
-    addressCountry: "DE",
-  },
+  vatID: "DE463320411",
+  sameAs: [SITE.instagram, SITE.mobileDeUrl.split("#")[0], SITE.kleinanzeigenUrl],
+  address: postalAddress,
   geo: {
     "@type": "GeoCoordinates",
     latitude: SITE.geo.latitude,
     longitude: SITE.geo.longitude,
   },
-  hasMap: SITE.googleMapsUrl,
+  hasMap: SITE.googleMapsSearchUrl,
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",
@@ -58,9 +69,10 @@ export const generateOrganizationSchema = () => ({
       closes: "13:00",
     },
   ],
-  priceRange: "€€",
   currenciesAccepted: "EUR",
   knowsAbout: [
+    "Volvo-Jahreswagen",
+    "Volvo-Gebrauchtwagen",
     "Gebrauchtwagen",
     "Jahreswagen",
     "Fahrzeugankauf und Inzahlungnahme",
@@ -72,7 +84,7 @@ export const generateOrganizationSchema = () => ({
     {
       "@type": "City",
       name: "Wuppertal",
-      "@id": "https://www.wikidata.org/wiki/Q2758",
+      sameAs: "https://www.wikidata.org/wiki/Q2107",
     },
     {
       "@type": "AdministrativeArea",
@@ -109,7 +121,7 @@ export const generateWebsiteSchema = () => ({
   description: SITE.description,
   image: `${SITE.url}/ueber-uns.jpg`,
   inLanguage: SITE.language,
-  publisher: { "@id": dealerId },
+  publisher: dealerRef,
 });
 
 export const generateHomePageSchema = () => ({
@@ -117,12 +129,12 @@ export const generateHomePageSchema = () => ({
   "@type": "WebPage",
   "@id": homePageId,
   url: SITE.url,
-  name: `${SITE.name} – Gebrauchtwagen und Jahreswagen in Wuppertal`,
+  name: `${SITE.name} – Volvo-Jahreswagen und Gebrauchtwagen in Wuppertal`,
   description: SITE.description,
   inLanguage: SITE.language,
   isPartOf: { "@id": websiteId },
-  about: { "@id": dealerId },
-  mainEntity: { "@id": dealerId },
+  about: dealerRef,
+  mainEntity: dealerRef,
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: `${SITE.url}/1767029764837-hero-no-logo.png`,
@@ -130,18 +142,16 @@ export const generateHomePageSchema = () => ({
   dateModified: SITE.contentLastModified,
 });
 
-export const generateVehicleCollectionPageSchema = () => ({
+export const generateContactPageSchema = () => ({
   "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "@id": `${SITE.url}/fahrzeuge#webpage`,
-  url: `${SITE.url}/fahrzeuge`,
-  name: `Aktuelle Gebrauchtwagen und Jahreswagen bei ${SITE.name}`,
-  description:
-    "Aktueller Fahrzeugbestand mit geprüften Gebrauchtwagen und Jahreswagen in Wuppertal.",
+  "@type": "ContactPage",
+  "@id": `${SITE.url}/kontakt#webpage`,
+  url: `${SITE.url}/kontakt`,
+  name: `Kontakt und Anfahrt – ${SITE.name} in Wuppertal`,
   inLanguage: SITE.language,
   isPartOf: { "@id": websiteId },
-  about: { "@id": dealerId },
-  mainEntity: { "@id": `${SITE.url}/fahrzeuge#vehicle-list` },
+  about: dealerRef,
+  mainEntity: dealerRef,
   dateModified: SITE.contentLastModified,
 });
 
@@ -171,35 +181,95 @@ export const generateFAQSchema = (
   })),
 });
 
-export const generateVehicleSchema = (vehicle: {
-  name: string;
-  image: string;
-  url: string;
-  description?: string;
-  price?: string;
-  mileage?: string;
-  fuelType?: string;
-  transmission?: string;
-}) => ({
+const fuelTypeLabel = (car: VehicleDetail) =>
+  car.isPluginHybrid ? "Plug-in-Hybrid (Benzin/Elektro)" : car.fuel;
+
+/**
+ * Car + Offer für eine echte Fahrzeugdetailseite. Alle Werte stammen aus dem
+ * Carcuro-Bestand und werden auf der Seite sichtbar dargestellt.
+ */
+export const generateVehicleSchema = (car: VehicleDetail) => {
+  const url = `${SITE.url}${car.href}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Car",
+    "@id": `${url}#vehicle`,
+    name: car.fullName,
+    url,
+    sku: car.number,
+    image: car.images.slice(0, 10),
+    brand: { "@type": "Brand", name: car.make },
+    manufacturer: { "@type": "Organization", name: car.make },
+    model: car.model,
+    bodyType: car.bodyType,
+    itemCondition: "https://schema.org/UsedCondition",
+    mileageFromOdometer: {
+      "@type": "QuantitativeValue",
+      value: car.mileage,
+      unitCode: "KMT",
+    },
+    ...(car.firstRegistration ? { dateVehicleFirstRegistered: car.firstRegistration } : {}),
+    fuelType: fuelTypeLabel(car),
+    ...(car.transmission ? { vehicleTransmission: car.transmission } : {}),
+    ...(car.drive ? { driveWheelConfiguration: car.drive } : {}),
+    ...(car.doors ? { numberOfDoors: car.doors } : {}),
+    ...(car.seats ? { seatingCapacity: car.seats } : {}),
+    ...(car.color ? { color: car.color } : {}),
+    ...(car.interior ? { vehicleInteriorType: car.interior } : {}),
+    ...(car.previousOwners != null ? { numberOfPreviousOwners: car.previousOwners } : {}),
+    vehicleEngine: {
+      "@type": "EngineSpecification",
+      enginePower: [
+        { "@type": "QuantitativeValue", value: car.kw, unitCode: "KWT" },
+        { "@type": "QuantitativeValue", value: car.ps, unitText: "PS" },
+      ],
+    },
+    ...(car.price != null
+      ? {
+          offers: {
+            "@type": "Offer",
+            url,
+            price: car.price,
+            priceCurrency: "EUR",
+            itemCondition: "https://schema.org/UsedCondition",
+            ...(car.confirmedAvailable
+              ? { availability: "https://schema.org/InStock" }
+              : {}),
+            seller: dealerRef,
+            areaServed: { "@type": "City", name: SITE.address.city },
+          },
+        }
+      : {}),
+  };
+};
+
+export const generateVehicleItemListSchema = (cars: VehicleDetail[]) => ({
   "@context": "https://schema.org",
-  "@type": "Car",
-  "@id": vehicle.url,
-  name: vehicle.name,
-  url: vehicle.url,
-  image: vehicle.image,
-  description: vehicle.description || "",
-  priceCurrency: "EUR",
-  price: vehicle.price || "",
-  mileageFromOdometer: vehicle.mileage || "",
-  fuelType: vehicle.fuelType || "Diesel",
-  vehicleTransmission: vehicle.transmission || "Automatic",
-  manufacturer: vehicle.name.split(" ")[0],
-  seller: {
-    "@type": "AutoDealer",
-    "@id": dealerId,
-    name: SITE.name,
-    url: SITE.url,
-  },
+  "@type": "ItemList",
+  "@id": `${SITE.url}/fahrzeuge#vehicle-list`,
+  name: `Aktueller Fahrzeugbestand von ${SITE.name}`,
+  url: `${SITE.url}/fahrzeuge`,
+  numberOfItems: cars.length,
+  itemListElement: cars.map((car, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    url: `${SITE.url}${car.href}`,
+    name: car.fullName,
+  })),
+});
+
+export const generateVehicleCollectionPageSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${SITE.url}/fahrzeuge#webpage`,
+  url: `${SITE.url}/fahrzeuge`,
+  name: `Volvo-Jahreswagen und Gebrauchtwagen bei ${SITE.name} in Wuppertal`,
+  description:
+    "Aktueller Fahrzeugbestand mit Jahreswagen und Gebrauchtwagen, überwiegend Volvo, beim Autocenter Kaddoura in Wuppertal.",
+  inLanguage: SITE.language,
+  isPartOf: { "@id": websiteId },
+  about: dealerRef,
+  mainEntity: { "@id": `${SITE.url}/fahrzeuge#vehicle-list` },
 });
 
 export const generateServiceSchema = (pageUrl: string = SITE.url) => ({
@@ -216,11 +286,7 @@ export const generateServiceSchema = (pageUrl: string = SITE.url) => ({
       url: `${SITE.url}/leistungen#${service.slug}`,
       name: service.title,
       description: service.description,
-      provider: {
-        "@type": "AutoDealer",
-        "@id": dealerId,
-        name: SITE.name,
-      },
+      provider: dealerRef,
       areaServed: {
         "@type": "City",
         name: SITE.address.city,
@@ -238,7 +304,7 @@ export const generateAboutPageSchema = () => ({
   description: `${SITE.name} ist ein familiengeführter Gebrauchtwagenhändler in Wuppertal und besteht seit ${SITE.foundingYear}.`,
   inLanguage: SITE.language,
   isPartOf: { "@id": websiteId },
-  mainEntity: { "@id": dealerId },
+  mainEntity: dealerRef,
   dateModified: SITE.contentLastModified,
 });
 
@@ -258,7 +324,7 @@ export const generateTeamSchema = () => ({
       ...(member.image ? { image: `${SITE.url}${member.image}` } : {}),
       ...(member.phone ? { telephone: member.phone } : {}),
       ...(member.email ? { email: member.email } : {}),
-      worksFor: { "@id": dealerId },
+      worksFor: dealerRef,
     },
   })),
 });
@@ -281,30 +347,7 @@ export const generateArticleSchema = ({
   inLanguage: SITE.language,
   datePublished: SITE.contentLastModified,
   dateModified: SITE.contentLastModified,
-  author: { "@id": dealerId },
-  publisher: { "@id": dealerId },
+  author: dealerRef,
+  publisher: dealerRef,
   mainEntityOfPage: { "@id": `${SITE.url}${path}#webpage` },
-});
-
-export const generateVehicleItemListSchema = () => ({
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "@id": `${SITE.url}/fahrzeuge#vehicle-list`,
-  name: `Gebrauchtwagen und Jahreswagen bei ${SITE.name}`,
-  url: `${SITE.url}/fahrzeuge`,
-  itemListElement: CAR_HIGHLIGHTS.map((car, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "Car",
-      name: car.model,
-      image: `${SITE.url}${car.src}`,
-      url: `${SITE.url}/fahrzeuge`,
-      seller: {
-        "@type": "AutoDealer",
-        "@id": dealerId,
-        name: SITE.name,
-      },
-    },
-  })),
 });

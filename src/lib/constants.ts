@@ -16,6 +16,9 @@ export const SITE = {
     city: "Wuppertal",
     zip: "42117",
     country: "Deutschland",
+    /** Laut OpenStreetMap: Quartier Arrenberg im Stadtbezirk Elberfeld-West. */
+    district: "Elberfeld-West",
+    quarter: "Arrenberg",
   },
   hours: {
     weekdays: "09:00 – 18:00 Uhr",
@@ -24,8 +27,12 @@ export const SITE = {
   },
   mobileDeUrl: "https://home.mobile.de/KADDOURA#ses",
   kleinanzeigenUrl: "https://www.kleinanzeigen.de/pro/Autocenter-Kaddoura",
+  /** Adressbasierter Routenlink (die früheren Koordinaten lagen ca. 2 km neben der Adresse). */
   googleMapsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=51.2639,7.1467",
+    "https://www.google.com/maps/dir/?api=1&destination=Autocenter%20Kaddoura%2C%20Friedrich-Ebert-Stra%C3%9Fe%20150%2C%2042117%20Wuppertal",
+  /** Kartenansicht über Firmenname und Adresse. */
+  googleMapsSearchUrl:
+    "https://www.google.com/maps/search/?api=1&query=Autocenter%20Kaddoura%2C%20Friedrich-Ebert-Stra%C3%9Fe%20150%2C%2042117%20Wuppertal",
   googleReviewsUrl:
     "https://www.google.com/search?sa=X&sca_esv=d412fff20e7449cb&q=Autocenter+Kaddoura+Rezensionen&rflfq=1&num=20&stick=H4sIAAAAAAAAAONgkxI2NjYzNTM1MLMwtTAyMTAzNDI038DI-IpR3rG0JD85Na8ktUjBOzElJb-0KFEhKLUqNa84Mz8vNW8RKyEVAEHMAQxeAAAA&rldimm=3365650685824061217&tbm=lcl&hl=de-DE&ved=2ahUKEwi-xbnio-CRAxVd2wIHHXtTARAQ9fQKegQIJxAG",
   instagram: "https://instagram.com/autocenterkaddoura",
@@ -35,11 +42,18 @@ export const SITE = {
   locale: "de_DE",
   language: "de-DE",
   foundingYear: 2000,
-  contentLastModified: "2026-09-03",
+  contentLastModified: "2026-11-08",
+  /** Geokodiert über OpenStreetMap/Nominatim für Friedrich-Ebert-Straße 150, 42117 Wuppertal. */
   geo: {
-    latitude: 51.2639,
-    longitude: 7.1467,
+    latitude: 51.25097,
+    longitude: 7.1271,
   },
+  /**
+   * Zentrale Aussage zum Volvo-Schwerpunkt.
+   * Vorgabe des Inhabers: Das Wort „Vertragshändler“ darf auf der Website nicht vorkommen.
+   */
+  brandRelation:
+    "Das Autocenter Kaddoura ist ein familiengeführter Gebrauchtwagenhändler mit Schwerpunkt auf jungen Volvo-Jahreswagen und -Gebrauchtwagen.",
 } as const;
 
 export const IMAGES = {
@@ -76,7 +90,7 @@ export const NAV_LINKS = [
   { label: "Ratgeber", href: "/wissen" },
   { label: "Bewertungen", href: "/#bewertungen" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Kontakt", href: "/#kontakt" },
+  { label: "Kontakt", href: "/kontakt" },
 ] as const;
 
 export const STATS = [
@@ -208,9 +222,14 @@ export const FAQS = [
       "Das Autocenter Kaddoura ist ein familiengeführter Gebrauchtwagenhändler in Wuppertal. Seit 2000 bietet das Autohaus geprüfte Jahres- und Gebrauchtwagen sowie persönliche Beratung rund um den Fahrzeugkauf an.",
   },
   {
+    question: "Welche Fahrzeuge bietet das Autocenter Kaddoura an?",
+    answer:
+      "Der Schwerpunkt liegt auf jungen Volvo-Jahreswagen und -Gebrauchtwagen. Welche Fahrzeuge aktuell verfügbar sind, zeigt der Fahrzeugbestand auf der Website mit Preis, Kilometerstand und Ausstattung.",
+  },
+  {
     question: "Wo befindet sich das Autocenter Kaddoura?",
     answer:
-      "Sie finden das Autocenter Kaddoura in der Friedrich-Ebert-Straße 150, 42117 Wuppertal. Geöffnet ist montags bis freitags von 09:00 bis 18:00 Uhr und samstags von 09:00 bis 13:00 Uhr.",
+      "Sie finden das Autocenter Kaddoura in der Friedrich-Ebert-Straße 150, 42117 Wuppertal (Stadtbezirk Elberfeld-West, Arrenberg). Geöffnet ist montags bis freitags von 09:00 bis 18:00 Uhr und samstags von 09:00 bis 13:00 Uhr.",
   },
   {
     question: "Welche Leistungen bietet das Autocenter Kaddoura an?",
@@ -225,7 +244,7 @@ export const FAQS = [
   {
     question: "Kann ich vor dem Kauf eine Probefahrt machen?",
     answer:
-      "Selbstverständlich! Vereinbaren Sie einfach telefonisch oder per WhatsApp einen Termin für eine Probefahrt.",
+      "Ja. Vereinbaren Sie telefonisch, per WhatsApp oder über das Anfrageformular auf der jeweiligen Fahrzeugseite einen Termin. Nennen Sie dabei bitte die Fahrzeugnummer.",
   },
   {
     question: "Sind die Fahrzeuge geprüft?",

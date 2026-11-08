@@ -44,12 +44,17 @@ export function CarGallery({
   const [loading, setLoading] = useState(initialCars.length === 0);
 
   useEffect(() => {
+    // Aktualisiert die serverseitig gerenderten Fahrzeuge. Bei einem Fehler
+    // bleiben die vorhandenen Daten stehen, statt die Liste zu leeren.
     fetch("/api/cars")
-      .then((r) => r.json())
-      .then(({ cars, total }) => {
-        setCars(cars ?? []);
-        setTotal(total ?? 0);
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { cars?: InventoryCar[]; total?: number } | null) => {
+        if (data?.cars?.length) {
+          setCars(data.cars);
+          setTotal(data.total ?? data.cars.length);
+        }
       })
+      .catch(() => {})
       .finally(() => setLoading(false));
   }, []);
 

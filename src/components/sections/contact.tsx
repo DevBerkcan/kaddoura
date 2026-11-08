@@ -96,12 +96,15 @@ export function Contact() {
             </Reveal>
 
             <Reveal delay={0.55}>
-              <div className="flex gap-2.5 mt-6">
+              <div className="flex flex-wrap gap-2.5 mt-6">
                 <MagneticButton href={`tel:${SITE.phone}`} variant="primary">
                   <Phone size={14} /> Autocenter Kaddoura anrufen
                 </MagneticButton>
                 <MagneticButton href={SITE.whatsapp} variant="secondary" target="_blank">
                   <MessageCircle size={14} /> WhatsApp
+                </MagneticButton>
+                <MagneticButton href={SITE.googleMapsUrl} variant="secondary" target="_blank">
+                  <MapPin size={14} /> Route
                 </MagneticButton>
                 <MagneticButton href={SITE.instagram} variant="secondary" target="_blank">
                   <InstagramIcon size={14} />

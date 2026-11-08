@@ -7,6 +7,14 @@ export interface ContactResult {
   error?: string;
 }
 
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export async function sendContactEmail(
   formData: FormData
 ): Promise<ContactResult> {
@@ -55,12 +63,12 @@ export async function sendContactEmail(
         .filter((l) => l !== null)
         .join("\n"),
       html: `
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>E-Mail:</strong> <a href="mailto:${email}">${email}</a></p>
-        ${phone ? `<p><strong>Telefon:</strong> ${phone}</p>` : ""}
+        <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+        <p><strong>E-Mail:</strong> ${escapeHtml(email)}</p>
+        ${phone ? `<p><strong>Telefon:</strong> ${escapeHtml(phone)}</p>` : ""}
         <hr/>
         <p><strong>Nachricht:</strong></p>
-        <p style="white-space:pre-wrap">${message}</p>
+        <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
       `,
     });
 
@@ -68,14 +76,11 @@ export async function sendContactEmail(
   } catch (error: unknown) {
     console.error("sendContactEmail error:", error);
 
-    const message =
-      error instanceof Error
-        ? error.message
-        : "Unbekannter Fehler beim E-Mail-Versand.";
-
+    // Keine internen SMTP-Details an Besucher ausgeben.
     return {
       ok: false,
-      error: `E-Mail-Versand fehlgeschlagen: ${message}`,
+      error:
+        "Die Nachricht konnte nicht gesendet werden. Bitte rufen Sie uns an oder schreiben Sie per WhatsApp.",
     };
   }
 }

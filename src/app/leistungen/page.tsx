@@ -131,7 +131,7 @@ export default function LeistungenPage() {
           <p className="mt-3 text-white/80">Wählen Sie zuerst ein verfügbares Fahrzeug oder lassen Sie sich persönlich beraten.</p>
           <div className="flex flex-wrap gap-3 mt-6">
             <Link href="/fahrzeuge" className="rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-primary">Fahrzeugbestand ansehen</Link>
-            <Link href="/#kontakt" className="rounded-full border border-white/50 px-6 py-3 text-sm font-bold text-white">Beratung anfragen</Link>
+            <Link href="/kontakt" className="rounded-full border border-white/50 px-6 py-3 text-sm font-bold text-white">Beratung anfragen</Link>
           </div>
         </aside>
       </article>

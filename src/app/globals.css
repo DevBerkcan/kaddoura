@@ -2,6 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Lange deutsche Komposita („Gebrauchtwagenkauf“) dürfen in großen
+   Überschriften auf schmalen Displays nicht über den Rand laufen. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    overflow-wrap: break-word;
+  }
+
+  @media (max-width: 639px) {
+    h1,
+    h2,
+    h3 {
+      hyphens: auto;
+    }
+  }
+}
+
 :root {
   --primary: #003057;
   --primary-light: #0a4a7a;

@@ -58,9 +58,12 @@ export default function UeberUnsPage() {
             </h1>
             <p className="font-body text-lg leading-relaxed text-[var(--text-body)] mt-6 max-w-[680px]">
               Das Autocenter Kaddoura ist ein familiengeführter
-              Gebrauchtwagenhändler in Wuppertal. Seit 2000 bietet das
+              Gebrauchtwagenhändler in Wuppertal-Elberfeld. Seit 2000 bietet das
               Unternehmen geprüfte Jahres- und Gebrauchtwagen sowie persönliche
               Unterstützung von der Fahrzeugauswahl bis zur Übergabe an.
+            </p>
+            <p className="font-body leading-relaxed text-[var(--text-body)] mt-4 max-w-[680px]">
+              {SITE.brandRelation}
             </p>
             <div className="flex flex-wrap gap-3 mt-8">
               <Link
@@ -170,7 +173,7 @@ export default function UeberUnsPage() {
             {SITE.address.street}, {SITE.address.zip} {SITE.address.city}. Geöffnet
             montags bis freitags von {SITE.hours.weekdays} und samstags von {SITE.hours.saturday}.
           </p>
-          <Link href="/#kontakt" className="inline-block mt-6 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-primary">
+          <Link href="/kontakt" className="inline-block mt-6 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-primary">
             Kontakt und Anfahrt
           </Link>
         </aside>
