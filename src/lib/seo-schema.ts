@@ -1,4 +1,4 @@
-import { SERVICES, SITE, TEAM } from "./constants";
+import { SEO_IMAGES, SERVICES, SITE, TEAM } from "./constants";
 import type { VehicleDetail } from "./cars";
 
 /** Stabile Entity-IDs. Nicht ändern, da externe Systeme sie referenzieren können. */
@@ -24,6 +24,23 @@ const postalAddress = {
 export const toJsonLd = (data: unknown) =>
   JSON.stringify(data).replace(/</g, "\\u003c");
 
+/**
+ * Schlanker Händler-Knoten für Seiten, die per `@id` auf den Händler verweisen
+ * (Fahrzeuge als `seller`, Ratgeber als `author`/`publisher`). So lösen die
+ * Verweise auf der Seite selbst auf; das vollständige Profil steht auf Start-,
+ * Über-uns- und Kontaktseite.
+ */
+export const generateDealerReferenceSchema = () => ({
+  "@context": "https://schema.org",
+  "@type": "AutoDealer",
+  "@id": dealerId,
+  name: SITE.name,
+  legalName: SITE.legalName,
+  url: SITE.url,
+  telephone: SITE.phone,
+  address: postalAddress,
+});
+
 export const generateOrganizationSchema = () => ({
   "@context": "https://schema.org",
   "@type": "AutoDealer",
@@ -35,8 +52,8 @@ export const generateOrganizationSchema = () => ({
   url: SITE.url,
   logo: `${SITE.url}${SITE.logo}`,
   image: [
-    `${SITE.url}/ueber-uns.jpg`,
-    `${SITE.url}/1767029764837-hero-no-logo.png`,
+    `${SITE.url}${SEO_IMAGES.dealership}`,
+    `${SITE.url}${SEO_IMAGES.hero}`,
   ],
   telephone: SITE.phone,
   faxNumber: SITE.fax,
@@ -119,7 +136,7 @@ export const generateWebsiteSchema = () => ({
   url: SITE.url,
   name: SITE.name,
   description: SITE.description,
-  image: `${SITE.url}/ueber-uns.jpg`,
+  image: `${SITE.url}${SEO_IMAGES.dealership}`,
   inLanguage: SITE.language,
   publisher: dealerRef,
 });
@@ -137,7 +154,7 @@ export const generateHomePageSchema = () => ({
   mainEntity: dealerRef,
   primaryImageOfPage: {
     "@type": "ImageObject",
-    url: `${SITE.url}/1767029764837-hero-no-logo.png`,
+    url: `${SITE.url}${SEO_IMAGES.hero}`,
   },
   dateModified: SITE.contentLastModified,
 });
@@ -333,10 +350,18 @@ export const generateArticleSchema = ({
   path,
   title,
   description,
+  datePublished = SITE.contentLastModified,
+  dateModified = datePublished,
+  image,
 }: {
   path: string;
   title: string;
   description: string;
+  /** ISO-Datum; Standard ist der allgemeine Inhaltsstand der Website. */
+  datePublished?: string;
+  dateModified?: string;
+  /** Pfad oder absolute URL des Artikelbilds. */
+  image?: string;
 }) => ({
   "@context": "https://schema.org",
   "@type": "Article",
@@ -345,9 +370,11 @@ export const generateArticleSchema = ({
   description,
   url: `${SITE.url}${path}`,
   inLanguage: SITE.language,
-  datePublished: SITE.contentLastModified,
-  dateModified: SITE.contentLastModified,
+  datePublished,
+  dateModified,
+  ...(image ? { image: image.startsWith("http") ? image : `${SITE.url}${image}` } : {}),
   author: dealerRef,
   publisher: dealerRef,
-  mainEntityOfPage: { "@id": `${SITE.url}${path}#webpage` },
+  // Als URL statt als @id-Verweis: Ein WebPage-Knoten existiert auf Artikelseiten nicht.
+  mainEntityOfPage: `${SITE.url}${path}`,
 });

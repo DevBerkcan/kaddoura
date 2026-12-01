@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE } from "@/lib/constants";
 import { generateBreadcrumbSchema } from "@/lib/seo-schema";
+import { WISSEN_ARTICLES, formatGermanDate } from "@/lib/wissen";
 
 const pageUrl = `${SITE.url}/wissen`;
 
 export const metadata: Metadata = {
   title: { absolute: `Autokauf-Wissen | ${SITE.name}` },
   description:
-    "Sachliche Ratgeber und Antworten zu Gebrauchtwagen, Jahreswagen, Besichtigung, Probefahrt und Fahrzeugkauf – herausgegeben vom Autocenter Kaddoura.",
+    "Ratgeber zu Volvo XC60 und XC90, gebrauchten Plug-in-Hybriden, Jahreswagen und Fahrzeugkauf – herausgegeben vom Autocenter Kaddoura in Wuppertal.",
   alternates: { canonical: pageUrl },
   openGraph: {
     title: `Autokauf-Wissen | ${SITE.name}`,
@@ -43,18 +44,21 @@ export default function WissenPage() {
         </header>
 
         <section aria-labelledby="ratgeber" className="py-12 border-t border-[var(--border)]">
-          <h2 id="ratgeber" className="font-display text-3xl font-extrabold text-brand-tertiary">Aktueller Ratgeber</h2>
-          <article className="mt-8 rounded-2xl border border-[var(--border)] p-7 sm:p-9">
-            <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary">Kaufentscheidung</p>
-            <h3 className="font-display text-2xl font-bold text-brand-tertiary mt-3">Gebrauchtwagen oder Jahreswagen?</h3>
-            <p className="mt-4 leading-relaxed text-[var(--text-body)]">
-              Definitionen, Unterschiede, Prüfpunkte und ein nachvollziehbarer
-              Ablauf für Besichtigung und Probefahrt.
-            </p>
-            <Link href="/wissen/gebrauchtwagenkauf" className="inline-block mt-6 text-sm font-bold text-brand-primary">
-              Ratgeber zum Gebrauchtwagenkauf lesen
-            </Link>
-          </article>
+          <h2 id="ratgeber" className="font-display text-3xl font-extrabold text-brand-tertiary">Ratgeber</h2>
+          <div className="mt-8 grid gap-6">
+            {WISSEN_ARTICLES.map((article) => (
+              <article key={article.path} className="rounded-2xl border border-[var(--border)] p-7 sm:p-9">
+                <p className="text-xs font-semibold uppercase tracking-wider text-brand-primary">{article.category}</p>
+                <h3 className="font-display text-2xl font-bold text-brand-tertiary mt-3">
+                  <Link href={article.path} className="hover:text-brand-primary">{article.title}</Link>
+                </h3>
+                <p className="mt-4 leading-relaxed text-[var(--text-body)]">{article.description}</p>
+                <p className="mt-3 text-sm text-brand-neutral">
+                  <time dateTime={article.dateModified}>Aktualisiert am {formatGermanDate(article.dateModified)}</time>
+                </p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section aria-labelledby="direkte-antworten" className="py-14 border-t border-[var(--border)]">

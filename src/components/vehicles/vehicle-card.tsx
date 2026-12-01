@@ -44,7 +44,7 @@ export function VehicleCard({
 
       <div className="p-5">
         <Heading className="font-display text-[16px] font-bold text-brand-tertiary leading-snug">
-          {car.name}
+          {car.name}{" "}
           <span className="block font-body text-[12px] font-normal text-brand-neutral mt-0.5 truncate">
             {car.meta}
           </span>

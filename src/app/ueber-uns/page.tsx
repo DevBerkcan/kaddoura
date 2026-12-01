@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { SITE, TEAM } from "@/lib/constants";
+import { SITE, TEAM, SEO_IMAGES } from "@/lib/constants";
 import {
   generateAboutPageSchema,
   generateBreadcrumbSchema,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "Familiengeführter Gebrauchtwagenhandel in Wuppertal seit 2000 – mit persönlichen Ansprechpartnern und transparenten Abläufen.",
     url: pageUrl,
     type: "website",
-    images: [{ url: "/ueber-uns.jpg", alt: `${SITE.name} in Wuppertal` }],
+    images: [{ url: SEO_IMAGES.dealership, alt: `${SITE.name} in Wuppertal` }],
   },
 };
 

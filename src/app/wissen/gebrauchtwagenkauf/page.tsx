@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE } from "@/lib/constants";
-import { generateArticleSchema, generateBreadcrumbSchema } from "@/lib/seo-schema";
+import { SITE, SEO_IMAGES } from "@/lib/constants";
+import { generateArticleSchema, generateBreadcrumbSchema, generateDealerReferenceSchema } from "@/lib/seo-schema";
+import { WISSEN_ARTICLES } from "@/lib/wissen";
 
 const path = "/wissen/gebrauchtwagenkauf";
 const pageUrl = `${SITE.url}${path}`;
@@ -19,12 +20,13 @@ export const metadata: Metadata = {
     url: pageUrl,
     type: "article",
     modifiedTime: `${SITE.contentLastModified}T00:00:00+02:00`,
-    images: [{ url: "/1767029764837-hero-no-logo.png", alt: "Volvo XC90 als Beispiel für einen jungen Gebrauchtwagen" }],
+    images: [{ url: SEO_IMAGES.hero, alt: "Volvo XC90 als Beispiel für einen jungen Gebrauchtwagen" }],
   },
 };
 
 const schemas = [
-  generateArticleSchema({ path, title, description }),
+  generateArticleSchema({ path, title, description, image: WISSEN_ARTICLES.find((article) => article.path === path)?.image }),
+  generateDealerReferenceSchema(),
   generateBreadcrumbSchema([
     { name: "Startseite", url: SITE.url },
     { name: "Wissen", url: `${SITE.url}/wissen` },

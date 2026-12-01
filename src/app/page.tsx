@@ -30,10 +30,10 @@ const homePageSchema = generateHomePageSchema();
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Volvo-Jahreswagen & Gebrauchtwagen in Wuppertal | Autocenter Kaddoura",
+    absolute: "Autocenter Kaddoura Wuppertal – junge Volvo-Gebrauchtwagen seit 2000",
   },
   description:
-    "Autocenter Kaddoura in Wuppertal-Elberfeld: junge Volvo-Jahreswagen und geprüfte Gebrauchtwagen, faire Inzahlungnahme, Probefahrt, Zulassung und persönliche Beratung seit 2000.",
+    "Autocenter Kaddoura in Wuppertal-Elberfeld: junge Volvo-Jahreswagen und geprüfte Gebrauchtwagen, Inzahlungnahme, Probefahrt und Zulassung seit 2000.",
   keywords: [...SEO_KEYWORDS],
   alternates: { canonical: SITE.url },
   openGraph: {

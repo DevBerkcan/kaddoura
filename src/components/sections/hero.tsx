@@ -1,29 +1,25 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { ChevronDown, ArrowRight, Star } from "lucide-react";
 import { ParticleCanvas } from "@/components/three/particle-canvas";
 import { MagneticButton } from "@/components/motion/magnetic-button";
-import { useCounter } from "@/hooks/use-counter";
 import { IMAGES, STATS } from "@/lib/constants";
 
+/** Nur zeitliche Staffelung, kein Ausblenden: Inhalte sind ohne JavaScript sichtbar. */
 const stagger = {
-  hidden: { opacity: 0 },
+  hidden: {},
   visible: {
-    opacity: 1,
     transition: { staggerChildren: 0.15, delayChildren: 0.3 },
   },
 };
 
+/** Bewegung ohne Ausblenden, damit Buttons und Hinweise sofort sichtbar sind. */
 const fadeUp = {
-  hidden: { opacity: 0, y: 50, filter: "blur(10px)", scale: 0.97 },
+  hidden: { y: 30 },
   visible: {
-    opacity: 1,
     y: 0,
-    filter: "blur(0px)",
-    scale: 1,
     transition: { duration: 1, ease: [0.22, 1, 0.36, 1] },
   },
 };
@@ -46,14 +42,11 @@ function AnimatedStat({
   suffix: string;
   label: string;
 }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const value = useCounter(end, 2000, isInView);
-
+  // Endwert direkt im Server-HTML: Crawler und KI-Systeme sehen keine „0“.
   return (
-    <div ref={ref}>
+    <div>
       <div className="font-display text-4xl font-extrabold text-brand-tertiary leading-none">
-        {value}
+        {end}
         <span className="text-xl text-brand-primary/80 ">{suffix}</span>
       </div>
       <div className="font-body text-[11px] font-medium text-brand-neutral/70 tracking-wide uppercase mt-1.5">
@@ -106,13 +99,14 @@ export function Hero() {
       >
         <motion.h1
           variants={slideUpVisible}
-          className="font-display font-extrabold text-brand-tertiary leading-[1.04] mt-3 max-w-[900px]"
-          style={{ fontSize: "clamp(42px, 5.4vw, 72px)" }}
+          className="font-display font-extrabold text-brand-tertiary leading-[1.04] mt-3 max-w-[900px] [hyphens:manual]"
+          // Mindestens 36 px, damit „Gebrauchtwagen“ auf 390 px Breite ohne Umbruch im Wort passt.
+          style={{ fontSize: "clamp(36px, 5.4vw, 72px)" }}
         >
-          <span className="md:whitespace-nowrap">Hochwertige Jahres- und</span>
+          <span className="md:whitespace-nowrap">Junge Volvo-Jahres- und</span>{" "}
           <br />
           <span className="bg-gradient-to-r from-brand-tertiary to-brand-primary/60 bg-clip-text text-transparent ">
-            Gebrauchtwagen
+            Gebrauchtwagen in Wuppertal
           </span>
         </motion.h1>
 
