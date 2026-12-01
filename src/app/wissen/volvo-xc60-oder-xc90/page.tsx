@@ -185,11 +185,11 @@ export default async function VolvoXc60OderXc90Page() {
           <h2 id="bestand" className="font-display text-3xl font-extrabold text-brand-tertiary">Aktuell im Bestand</h2>
           <div className="mt-6 grid gap-10 md:grid-cols-2">
             <div className="min-w-0">
-              <h3 className="font-display text-xl font-bold">Volvo XC60 ({xc60.count})</h3>
+              <h3 className="font-display text-xl font-bold"><Link href="/fahrzeuge/volvo-xc60" className="hover:text-brand-primary">Volvo XC60 ({xc60.count})</Link></h3>
               <VehicleList cars={xc60.cars} />
             </div>
             <div className="min-w-0">
-              <h3 className="font-display text-xl font-bold">Volvo XC90 ({xc90.count})</h3>
+              <h3 className="font-display text-xl font-bold"><Link href="/fahrzeuge/volvo-xc90" className="hover:text-brand-primary">Volvo XC90 ({xc90.count})</Link></h3>
               <VehicleList cars={xc90.cars} />
             </div>
           </div>

@@ -106,7 +106,13 @@ Stand: 1. Dezember 2026 · Grundlage: Live-Abruf aller öffentlichen Seiten und 
 
 ### Nächste Schritte (Vorschlag)
 
-- Modellseiten `/fahrzeuge/volvo-xc60`, `/fahrzeuge/volvo-xc90` mit eigenem Text und gefilterter Liste (benötigt Anpassung der Catch-all-Route).
-- Ratgeber zu Volvo EX30/EX40 gebraucht und zu den Volvo-Bezeichnungen (B4/B5/T6/T8, Core/Plus/Ultra).
+- ~~Modellseiten XC60/XC90~~ und ~~Ratgeber EX30/EX40~~: umgesetzt, siehe Abschnitt 8.
+- Ratgeber zu den Volvo-Bezeichnungen (B4/B5/T6/T8, Core/Plus/Ultra).
 - Pro Fahrzeug 2–3 eigene Sätze zu Zustand und Besonderheiten.
 - Externe Maßnahmen aus Abschnitt 4 (Unternehmensprofil, NAP, Bewertungen) haben weiterhin die größte Wirkung auf lokale Suchen.
+
+## 8. Modellseiten und EX-Ratgeber (Dezember 2026)
+
+- **`/fahrzeuge/volvo-xc60` und `/fahrzeuge/volvo-xc90`:** statische Routen (Vorrang vor `[...slug]`; Fahrzeug-Slugs enden immer auf eine ID). Konfiguration in `src/lib/models.ts`, Darstellung in `src/components/vehicles/model-page.tsx`. Eckdaten (Anzahl, Preise, km, EZ, Motorisierungen, Sitze) live aus dem Bestand, alle Fahrzeuge des Modells nach Preis, FAQ, ItemList-Schema. Ohne Bestand: `noindex, follow` und nicht in der Sitemap. Ein weiteres Modell braucht nur einen Eintrag in `MODEL_PAGES` und einen Ordner mit drei Zeilen `page.tsx`.
+- **`/wissen/volvo-ex30-ex40-gebraucht`:** Unterschiede, Umbenennung XC40 Recharge → EX40 (Februar 2024, Quelle electrive/Volvo), Checkliste für gebrauchte Elektroautos, Bestand live. Keine Garantie- oder Reichweitenzahlen, nur Verweise auf Volvo und ADAC.
+- Verlinkt aus `/fahrzeuge` (Modellgruppen und Entscheidungshilfe), dem XC60/XC90-Ratgeber, der Sitemap und `llms.txt`.

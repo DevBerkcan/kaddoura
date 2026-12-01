@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SEO_IMAGES, SITE } from "@/lib/constants";
 import { WISSEN_ARTICLES } from "@/lib/wissen";
+import { MODEL_PAGES, modelPath } from "@/lib/models";
+import { isModel } from "@/lib/inventory-stats";
 import { getCars } from "@/lib/cars";
 
 /**
@@ -51,5 +53,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     images: car.images.slice(0, 5),
   }));
 
-  return [...pages, ...vehicles];
+  // Modellseiten nur mit Bestand (sonst noindex).
+  const models: MetadataRoute.Sitemap = MODEL_PAGES.filter((page) =>
+    cars.some((car) => car.make.toLowerCase() === "volvo" && isModel(car, page.model)),
+  ).map((page) => ({ url: `${base}${modelPath(page)}` }));
+
+  return [...pages, ...models, ...vehicles];
 }
