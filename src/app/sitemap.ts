@@ -1,9 +1,15 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/constants";
+import { SEO_IMAGES, SITE } from "@/lib/constants";
+import { WISSEN_ARTICLES } from "@/lib/wissen";
 import { getCars } from "@/lib/cars";
 
-/** Sitemap wird wie der Bestand höchstens alle 5 Minuten neu erzeugt. */
-export const revalidate = 300;
+/**
+ * Bei jedem Abruf neu erzeugen. Mit ISR (`revalidate`) lieferte Vercel die
+ * Sitemap über eine Woche lang aus dem Cache aus (age > 7 Tage, 25 von 48
+ * Fahrzeugen fehlten, 9 URLs lieferten 404). Suchmaschinen rufen die Sitemap
+ * selten ab, die Last auf die Carcuro-API bleibt daher gering.
+ */
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = SITE.url;
@@ -14,35 +20,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: base,
       lastModified,
-      images: [
-        `${base}/1767029764837-hero-no-logo.png`,
-        `${base}/ueber-uns.jpg`,
-        `${base}/gallery-IMG_3230.jpg`,
-        `${base}/gallery-IMG_3232.jpg`,
-        `${base}/gallery-IMG_3234.jpg`,
-        `${base}/gallery-IMG_4157.jpg`,
-        `${base}/gallery-IMG_4160.jpg`,
-      ],
+      images: [SEO_IMAGES.hero, SEO_IMAGES.dealership, ...SEO_IMAGES.gallery].map((path) => `${base}${path}`),
     },
     // Bestandsseite: ändert sich mit dem Bestand, daher ohne festes Datum.
     { url: `${base}/fahrzeuge` },
     {
       url: `${base}/kontakt`,
       lastModified,
-      images: [`${base}/ueber-uns.jpg`],
+      images: [`${base}${SEO_IMAGES.dealership}`],
     },
     {
       url: `${base}/ueber-uns`,
       lastModified,
-      images: [`${base}/ueber-uns.jpg`, `${base}/chef.png`, `${base}/chefbaba.png`],
+      images: [SEO_IMAGES.dealership, SEO_IMAGES.rami, SEO_IMAGES.ahmad].map((path) => `${base}${path}`),
     },
     { url: `${base}/leistungen`, lastModified },
     { url: `${base}/wissen`, lastModified },
-    {
-      url: `${base}/wissen/gebrauchtwagenkauf`,
-      lastModified,
-      images: [`${base}/1767029764837-hero-no-logo.png`],
-    },
+    ...WISSEN_ARTICLES.map((article) => ({
+      url: `${base}${article.path}`,
+      lastModified: new Date(article.dateModified),
+      ...(article.image ? { images: [`${base}${article.image}`] } : {}),
+    })),
   ];
 
   // Nur aktuell gelistete Fahrzeuge. Verkaufte Fahrzeuge verschwinden

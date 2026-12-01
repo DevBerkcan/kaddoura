@@ -39,10 +39,10 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // Kein fester twitter:title/-description: Sonst erben alle Unterseiten den
+  // Text der Startseite. X/Twitter fällt auf die og:-Angaben der Seite zurück.
   twitter: {
     card: "summary_large_image",
-    title: `${SITE.name} - Gebrauchtwagen in Wuppertal`,
-    description: "Hochwertige Gebrauchtwagen & Jahreswagen. Faire Preise, persönlicher Service, schnelle Zulassung.",
     images: ["/og-image.png"],
   },
   robots: {

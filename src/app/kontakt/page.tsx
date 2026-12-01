@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SITE, TEAM } from "@/lib/constants";
+import { SITE, TEAM, SEO_IMAGES } from "@/lib/constants";
 import {
   generateBreadcrumbSchema,
   generateContactPageSchema,
@@ -12,7 +12,7 @@ import { ContactActions } from "@/components/layout/contact-actions";
 
 const pageUrl = `${SITE.url}/kontakt`;
 const title = `Kontakt & Anfahrt | ${SITE.name} in Wuppertal-Elberfeld`;
-const description = `${SITE.name}, ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}: Öffnungszeiten, Telefon, WhatsApp, E-Mail und Route. Probefahrt und Besichtigung vereinbaren.`;
+const description = `${SITE.name}, ${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}: Öffnungszeiten, Telefon, WhatsApp und Route. Probefahrt vereinbaren.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: SITE.name,
     locale: SITE.locale,
-    images: [{ url: "/ueber-uns.jpg", alt: `Standort von ${SITE.name} in Wuppertal` }],
+    images: [{ url: SEO_IMAGES.dealership, alt: `Standort von ${SITE.name} in Wuppertal` }],
   },
 };
 

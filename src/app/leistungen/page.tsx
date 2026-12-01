@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES, SITE } from "@/lib/constants";
-import { generateBreadcrumbSchema, generateServiceSchema } from "@/lib/seo-schema";
+import { generateBreadcrumbSchema, generateFAQSchema, generateServiceSchema } from "@/lib/seo-schema";
 
 const pageUrl = `${SITE.url}/leistungen`;
 
@@ -20,8 +20,24 @@ export const metadata: Metadata = {
   },
 };
 
+const serviceFaqs = [
+  {
+    question: "Was kosten die Zusatzleistungen?",
+    answer: "Die Kosten hängen vom Fahrzeug und vom gewünschten Leistungsumfang ab. Verbindliche Preise werden vor dem Kauf individuell mitgeteilt.",
+  },
+  {
+    question: "Ist eine Probefahrt möglich?",
+    answer: "Ja. Eine Probefahrt kann telefonisch oder per WhatsApp für ein verfügbares Fahrzeug vereinbart werden.",
+  },
+  {
+    question: "Kann ein vorhandenes Fahrzeug angerechnet werden?",
+    answer: "Ja. Das Autocenter Kaddoura bewertet das vorhandene Fahrzeug und erstellt ein Angebot für die Inzahlungnahme.",
+  },
+];
+
 const schemas = [
   generateServiceSchema(pageUrl),
+  generateFAQSchema(serviceFaqs),
   generateBreadcrumbSchema([
     { name: "Startseite", url: SITE.url },
     { name: "Leistungen", url: pageUrl },
@@ -120,9 +136,12 @@ export default function LeistungenPage() {
             Häufige Fragen zu den Leistungen
           </h2>
           <div className="mt-8 space-y-7">
-            <div><h3 className="font-display text-lg font-bold">Was kosten die Zusatzleistungen?</h3><p className="mt-2 leading-relaxed text-[var(--text-body)]">Die Kosten hängen vom Fahrzeug und vom gewünschten Leistungsumfang ab. Verbindliche Preise werden vor dem Kauf individuell mitgeteilt.</p></div>
-            <div><h3 className="font-display text-lg font-bold">Ist eine Probefahrt möglich?</h3><p className="mt-2 leading-relaxed text-[var(--text-body)]">Ja. Eine Probefahrt kann telefonisch oder per WhatsApp für ein verfügbares Fahrzeug vereinbart werden.</p></div>
-            <div><h3 className="font-display text-lg font-bold">Kann ein vorhandenes Fahrzeug angerechnet werden?</h3><p className="mt-2 leading-relaxed text-[var(--text-body)]">Ja. Das Autocenter Kaddoura bewertet das vorhandene Fahrzeug und erstellt ein Angebot für die Inzahlungnahme.</p></div>
+            {serviceFaqs.map((faq) => (
+              <div key={faq.question}>
+                <h3 className="font-display text-lg font-bold">{faq.question}</h3>
+                <p className="mt-2 leading-relaxed text-[var(--text-body)]">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </section>
 

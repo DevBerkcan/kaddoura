@@ -63,6 +63,20 @@ export const IMAGES = {
   ahmad: "/chefbaba.png",
 } as const;
 
+/**
+ * Web-optimierte Fassungen (≤ 1600 px, JPEG) für Sitemap, Schema.org und
+ * Social-Media-Vorschauen. Diese Verweise werden nicht über next/image
+ * ausgeliefert, deshalb keine Originale mit mehreren MB verwenden.
+ * Erzeugt aus den Originalen in /public (siehe docs/seo-local-geo-umsetzung.md).
+ */
+export const SEO_IMAGES = {
+  hero: "/seo/volvo-xc90-jahreswagen.jpg",
+  dealership: "/seo/autocenter-kaddoura-wuppertal.jpg",
+  rami: "/seo/rami-kaddoura.jpg",
+  ahmad: "/seo/ahmad-kaddoura.jpg",
+  gallery: ["/seo/showroom-1.jpg", "/seo/showroom-2.jpg", "/seo/showroom-3.jpg", "/seo/showroom-4.jpg", "/seo/showroom-5.jpg"],
+} as const;
+
 export const CAR_HIGHLIGHTS = [
   { src: "/1765802905938.jpeg", model: "Volvo XC40" },
   { src: "/1767029675652.jpeg", model: "Volvo V60" },

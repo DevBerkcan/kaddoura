@@ -4,12 +4,13 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { SITE } from "@/lib/constants";
 import { getCars, idFromSlug, toSummary, type VehicleDetail } from "@/lib/cars";
-import { generateBreadcrumbSchema, generateVehicleSchema } from "@/lib/seo-schema";
+import { generateBreadcrumbSchema, generateDealerReferenceSchema, generateVehicleSchema } from "@/lib/seo-schema";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ContactActions } from "@/components/layout/contact-actions";
 import { CarShowroom } from "@/components/sections/car-showroom";
 import { VehicleCard, formatNumber, formatPrice } from "@/components/vehicles/vehicle-card";
+import { engineCode } from "@/lib/inventory-stats";
 
 /** Detailseiten werden per ISR erzeugt und höchstens alle 5 Minuten aktualisiert. */
 export const revalidate = 300;
@@ -56,7 +57,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
   const { car } = result;
   const url = `${SITE.url}${car.href}`;
-  const description = `${car.fullName}: ${car.state}, EZ ${car.year}, ${formatNumber(car.mileage)} km, ${car.ps} PS, ${car.fuel}, ${formatPrice(car.price)}. Probefahrt beim ${SITE.name} in Wuppertal anfragen (Fahrzeug-Nr. ${car.number}).`;
+  // Kurzname statt kompletter Ausstattungszeile, damit das Snippet unter ~155 Zeichen bleibt.
+  const shortName = [car.make, car.model, engineCode(car)].filter(Boolean).join(" ");
+  const facts = `EZ ${car.year}, ${formatNumber(car.mileage)} km, ${car.ps} PS, ${car.fuel}, ${formatPrice(car.price)}`;
+  const longDescription = `${shortName} ${car.state}: ${facts}. Probefahrt beim ${SITE.name} in Wuppertal vereinbaren.`;
+  const description =
+    longDescription.length <= 155 ? longDescription : `${shortName} ${car.state}: ${facts}. Probefahrt in Wuppertal vereinbaren.`;
 
   return {
     title: { absolute: metaTitle(car) },
@@ -129,6 +135,7 @@ export default async function FahrzeugDetailPage({ params }: Props) {
       <JsonLd
         data={[
           generateVehicleSchema(car),
+          generateDealerReferenceSchema(),
           generateBreadcrumbSchema(crumbs.map((c) => ({ name: c.name, url: `${SITE.url}${c.href === "/" ? "" : c.href}` }))),
         ]}
       />

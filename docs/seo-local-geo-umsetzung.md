@@ -69,3 +69,44 @@ Keine Ausgangswerte erfunden. Ausgangswerte werden am Tag des Deployments erfass
 - Mobile Darstellung: Alle öffentlichen Seiten wurden per Geräteemulation bei 390 px Breite auf horizontalen Überlauf geprüft (Stand: 8. 11. 2026, ohne Überlauf). Ursachen waren die Kennzahlenreihe im Hero, lange Komposita in Überschriften (Lösung: Silbentrennung unter 640 px) und eine lange URL in der Datenschutzerklärung (Lösung: Umbruch im Rechtstext-Container).
 - Das Carcuro-Widget auf den Detailseiten erzeugt clientseitig zusätzlich eigenes `Car`-JSON-LD. Das serverseitige Markup ist maßgeblich.
 - Google hat Vehicle-Listing-Structured-Data im September 2025 eingestellt (zuvor nur für Händler in den USA). Das `Car`/`Offer`-Markup dient daher nur dem maschinellen Verständnis (Fahrzeug, Preis, Händler, Standort) und ist keine Garantie für eine Sonderdarstellung. Quelle: https://developers.google.com/search/blog/2025/06/simplifying-search-results
+
+## 7. Ausbau Dezember 2026 (SEO-Audit 64/100, Wettbewerbsanalyse)
+
+Stand: 1. Dezember 2026 · Grundlage: Live-Abruf aller öffentlichen Seiten und Websuche (Momentaufnahme, keine Rankings).
+
+### Umgesetzt
+
+| Befund | Umsetzung |
+|---|---|
+| Sitemap über eine Woche aus dem Vercel-Cache (`age` > 7 Tage), 25 von 48 Fahrzeugen fehlten, 9 URLs lieferten 404 | `sitemap.ts` mit `dynamic = "force-dynamic"`; Ratgeber aus `src/lib/wissen.ts` |
+| Keine `llms.txt` | `/llms.txt` und `/llms-full.txt` mit Profil, Leistungen, FAQ, Ratgebern und **aktuellem Bestand** (Preis, km, EZ, Link). Ohne Bewertungs-/Besucherzahlen und Zeitversprechen |
+| Startseiten-Inhalt mit `opacity:0` im Server-HTML (auch H1) | `Reveal` und Hero animieren nur noch über Bewegung, bei `prefers-reduced-motion` gar nicht |
+| Zähler im HTML als „0+“, „0.000+“, „0%“ | Endwerte direkt gerendert, `useCounter` entfernt |
+| Gleicher Title auf `/` und `/fahrzeuge` | Startseite: „Autocenter Kaddoura Wuppertal – junge Volvo-Gebrauchtwagen seit 2000“ |
+| H1 ohne Volvo/Wuppertal | „Junge Volvo-Jahres- und Gebrauchtwagen in Wuppertal“ |
+| Descriptions bis 205 Zeichen | Alle geprüften Seiten ≤ 155; Fahrzeuge mit Kurzname statt Ausstattungszeile |
+| `seller`/`author` verweisen auf `#autodealer`, der Knoten fehlt auf der Seite | `generateDealerReferenceSchema()` auf Fahrzeug- und Ratgeberseiten; Article mit `image` |
+| `twitter:title` überall gleich | Fester Twitter-Text im Layout entfernt (Fallback auf `og:`) |
+| Sitemap/Schema/OG verweisen auf Originale bis 2,2 MB | Web-Fassungen ≤ 340 KB unter `public/seo/` (`SEO_IMAGES`) |
+| Leistungs-FAQ ohne Schema | `FAQPage` auf `/leistungen` |
+| Wissensbereich mit nur einem Artikel | Neu: „Volvo XC60 oder XC90 gebraucht“ (Vergleich live aus dem Bestand) und „Volvo Plug-in-Hybrid gebraucht kaufen“ (Quellen: ADAC, Volvo) |
+| Horizontales Scrollen auf dem Handy (auch live, 36 px) | `html { overflow-x: clip }` |
+| „Volvo XC60T6“ in Überschriften | Leerzeichen in der Fahrzeugkarte |
+
+### Neue offene Fragen an den Inhaber
+
+9. **Bewertungs-Badges:** „4.5/5 Google – 320+ Bewertungen“ ist weiterhin unbelegt. Öffentlich beobachtet: mobile.de ca. 4,5 Sterne bei ca. 324 Bewertungen. Bitte Google-Werte bestätigen oder Badge auf „Bewertungen auf Google lesen“ umstellen.
+10. **„379.000+ Besucher“:** Quelle und Zeitraum nennen oder entfernen.
+11. **Kundenstimmen:** Feste Angaben wie „vor 2 Wochen“ veralten. Echte Datumsangaben eintragen oder weglassen.
+12. **Dritte Telefonnummer +49 172 2812576** auf Startseite und `/kontakt`: noch aktuell? (Zusätzlich offen: Hauptnummer, siehe Frage 2.)
+13. **„Innerhalb von 10 Minuten“** (Zulassung, Mitnahme): belegen oder abschwächen. In `llms.txt` bewusst nicht enthalten.
+14. **AutoScout24:** Website-Angabe „autocenterkaddoura.de“ (ohne Bindestrich) korrigieren, zwei Profile zusammenführen.
+15. **Impressum:** Link auf die EU-OS-Plattform prüfen lassen (Plattform laut Prüfung 2025 eingestellt).
+16. **AVIF für Bilder:** würde Bildgrößen weiter senken, verdoppelt aber die Bildvarianten bei Vercel (Kosten). Entscheidung offen.
+
+### Nächste Schritte (Vorschlag)
+
+- Modellseiten `/fahrzeuge/volvo-xc60`, `/fahrzeuge/volvo-xc90` mit eigenem Text und gefilterter Liste (benötigt Anpassung der Catch-all-Route).
+- Ratgeber zu Volvo EX30/EX40 gebraucht und zu den Volvo-Bezeichnungen (B4/B5/T6/T8, Core/Plus/Ultra).
+- Pro Fahrzeug 2–3 eigene Sätze zu Zustand und Besonderheiten.
+- Externe Maßnahmen aus Abschnitt 4 (Unternehmensprofil, NAP, Bewertungen) haben weiterhin die größte Wirkung auf lokale Suchen.

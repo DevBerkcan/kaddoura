@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
 interface RevealProps {
@@ -17,6 +17,11 @@ const offsets = {
   right: { x: -50 },
 };
 
+/**
+ * Lässt Inhalte beim Scrollen einschweben – nur über Bewegung, nie über
+ * Transparenz. So ist der Text im Server-HTML sichtbar (LCP, Crawler,
+ * KI-Systeme ohne JavaScript). Bei reduzierter Bewegung gibt es keine Animation.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -25,21 +30,13 @@ export function Reveal({
 }: RevealProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const reduceMotion = useReducedMotion();
 
   return (
     <motion.div
       ref={ref}
-      initial={{
-        opacity: 0,
-        filter: "blur(8px)",
-        scale: 0.98,
-        ...offsets[direction],
-      }}
-      animate={
-        isInView
-          ? { opacity: 1, x: 0, y: 0, filter: "blur(0px)", scale: 1 }
-          : undefined
-      }
+      initial={reduceMotion ? false : offsets[direction]}
+      animate={isInView ? { x: 0, y: 0 } : undefined}
       transition={{
         duration: 0.85,
         delay,

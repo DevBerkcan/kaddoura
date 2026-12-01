@@ -43,9 +43,14 @@ export async function generateMetadata(): Promise<Metadata> {
     .slice(0, 4)
     .map(([name]) => name.replace(/^Volvo\s+/i, ""))
     .join(", ");
+  // Anzahl bezieht sich auf alle Fahrzeuge; der Bestand ist nicht zwingend markenrein.
+  const lead = cars.length ? `${cars.length} Fahrzeuge, vor allem junge Volvo-Jahreswagen` : "Junge Volvo-Jahreswagen und Gebrauchtwagen";
+  const withModels = `${lead}${models ? ` (u. a. ${models})` : ""}, in Wuppertal: Preis, Kilometerstand, Ausstattung. Probefahrt anfragen.`;
+  const withoutModels = `${lead} in Wuppertal mit Preis, Kilometerstand und Ausstattung. Probefahrt anfragen.`;
+  // Snippet unter ~155 Zeichen halten; die Modellliste fällt bei Bedarf weg.
   const description = volvo
-    ? `Aktueller Bestand an jungen Volvo-Jahreswagen und Gebrauchtwagen${models ? ` (u. a. ${models})` : ""} in Wuppertal. Preise, Kilometerstand, Ausstattung – Probefahrt anfragen.`
-    : "Aktueller Bestand an Jahreswagen und Gebrauchtwagen in Wuppertal mit Preis, Kilometerstand und Ausstattung. Probefahrt und Beratung beim Autocenter Kaddoura.";
+    ? withModels.length <= 155 ? withModels : withoutModels
+    : "Aktueller Bestand an Jahreswagen und Gebrauchtwagen in Wuppertal mit Preis, Kilometerstand und Ausstattung. Probefahrt beim Autocenter Kaddoura.";
 
   return {
     title: { absolute: title },
@@ -164,6 +169,15 @@ export default async function FahrzeugePage() {
             </ul>
           </section>
         ))}
+
+        <aside aria-label="Ratgeber" className="py-10 border-t border-[var(--border)] max-w-[850px]">
+          <h2 className="font-display text-2xl font-extrabold text-brand-tertiary">Entscheidungshilfe</h2>
+          <ul className="mt-4 space-y-2">
+            <li><Link href="/wissen/volvo-xc60-oder-xc90" className="text-brand-primary font-semibold hover:underline">Volvo XC60 oder XC90 gebraucht: Welches SUV passt?</Link></li>
+            <li><Link href="/wissen/volvo-plug-in-hybrid-gebraucht" className="text-brand-primary font-semibold hover:underline">Volvo Plug-in-Hybrid gebraucht kaufen: Worauf achten?</Link></li>
+            <li><Link href="/wissen/gebrauchtwagenkauf" className="text-brand-primary font-semibold hover:underline">Gebrauchtwagen oder Jahreswagen: Unterschiede und Kaufcheck</Link></li>
+          </ul>
+        </aside>
 
         {electrified.length > 0 && (
           <section aria-labelledby="elektro" className="py-12 border-t border-[var(--border)] max-w-[850px]">
