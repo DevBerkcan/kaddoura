@@ -41,6 +41,17 @@ export const WISSEN_ARTICLES: WissenArticle[] = [
     dateModified: "2026-12-01",
   },
   {
+    path: "/wissen/volvo-ex30-ex40-gebraucht",
+    title: "Volvo EX30 und EX40 gebraucht kaufen: Unterschiede und Checkliste",
+    description: "EX30 oder EX40 (früher XC40 Recharge)? Unterschiede und worauf es bei gebrauchten Elektroautos ankommt.",
+    summary:
+      "Der Volvo EX30 ist das kompakte Elektro-SUV von Volvo, der EX40 das größere; der EX40 hieß bis Februar 2024 XC40 Recharge. Beim Kauf eines gebrauchten Modells zählen vor allem der Zustand der Hochvoltbatterie (State of Health), die verbaute Batterievariante, ein funktionierender Ladevorgang und die Restlaufzeit von Fahrzeug- und Batteriegarantie.",
+    category: "Kaufberatung",
+    image: SEO_IMAGES.hero,
+    datePublished: "2026-12-01",
+    dateModified: "2026-12-01",
+  },
+  {
     path: "/wissen/gebrauchtwagenkauf",
     title: "Gebrauchtwagen oder Jahreswagen: Unterschiede und Kaufcheck",
     description: "Definitionen, Vergleich, Prüfpunkte, Probefahrt und Kaufablauf verständlich erklärt.",

@@ -1,5 +1,7 @@
 import { SITE, SERVICES, FAQS } from "@/lib/constants";
 import { WISSEN_ARTICLES } from "@/lib/wissen";
+import { MODEL_PAGES, modelPath } from "@/lib/models";
+import { isModel } from "@/lib/inventory-stats";
 import type { VehicleDetail } from "@/lib/cars";
 
 /**
@@ -49,11 +51,16 @@ function header(): string[] {
   ];
 }
 
-function pages(): string[] {
+function pages(cars: VehicleDetail[]): string[] {
+  const models = MODEL_PAGES.map((page) => ({
+    page,
+    count: cars.filter((car) => car.make.toLowerCase() === "volvo" && isModel(car, page.model)).length,
+  })).filter(({ count }) => count > 0);
   return [
     "## Seiten",
     "",
     `- [Aktueller Fahrzeugbestand](${url("/fahrzeuge")}): alle verfügbaren Fahrzeuge mit Preis, Kilometerstand und Ausstattung`,
+    ...models.map(({ page, count }) => `  - [${page.name} gebraucht in Wuppertal](${url(modelPath(page))}): ${count} Fahrzeuge mit Preisen und Eckdaten`),
     `- [Leistungen](${url("/leistungen")}): ${SERVICES.map((service) => service.title).join(", ")}`,
     `- [Über uns](${url("/ueber-uns")}): Familienunternehmen, Ansprechpartner`,
     `- [Kontakt und Anfahrt](${url("/kontakt")}): Standort, Öffnungszeiten, Route`,
@@ -79,7 +86,7 @@ export function buildLlmsTxt(cars: VehicleDetail[]): string {
   return [
     ...header(),
     "",
-    ...pages(),
+    ...pages(cars),
     "",
     ...inventory(cars),
     "",

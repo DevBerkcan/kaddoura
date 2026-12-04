@@ -260,12 +260,15 @@ export const generateVehicleSchema = (car: VehicleDetail) => {
   };
 };
 
-export const generateVehicleItemListSchema = (cars: VehicleDetail[]) => ({
+export const generateVehicleItemListSchema = (
+  cars: VehicleDetail[],
+  { path = "/fahrzeuge", name = `Aktueller Fahrzeugbestand von ${SITE.name}` }: { path?: string; name?: string } = {},
+) => ({
   "@context": "https://schema.org",
   "@type": "ItemList",
-  "@id": `${SITE.url}/fahrzeuge#vehicle-list`,
-  name: `Aktueller Fahrzeugbestand von ${SITE.name}`,
-  url: `${SITE.url}/fahrzeuge`,
+  "@id": `${SITE.url}${path}#vehicle-list`,
+  name,
+  url: `${SITE.url}${path}`,
   numberOfItems: cars.length,
   itemListElement: cars.map((car, index) => ({
     "@type": "ListItem",

@@ -11,6 +11,8 @@ import { JsonLd } from "@/components/seo/json-ld";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ContactActions } from "@/components/layout/contact-actions";
 import { VehicleCard } from "@/components/vehicles/vehicle-card";
+import { MODEL_PAGES, modelPath } from "@/lib/models";
+import { isModel } from "@/lib/inventory-stats";
 
 /** Bestand höchstens alle 5 Minuten neu rendern (ISR). */
 export const revalidate = 300;
@@ -144,7 +146,9 @@ export default async function FahrzeugePage() {
           <ContactActions className="mt-7" />
         </header>
 
-        {groups.map(([name, list]) => (
+        {groups.map(([name, list]) => {
+          const modelPage = MODEL_PAGES.find((page) => list[0]?.make.toLowerCase() === "volvo" && isModel(list[0], page.model));
+          return (
           <section
             key={name}
             id={anchorFor(name)}
@@ -160,6 +164,13 @@ export default async function FahrzeugePage() {
                 ({list.length} {list.length === 1 ? "Fahrzeug" : "Fahrzeuge"})
               </span>
             </h2>
+            {modelPage && (
+              <p className="-mt-3 mb-6">
+                <Link href={modelPath(modelPage)} className="text-brand-primary font-semibold hover:underline">
+                  {modelPage.name} gebraucht in Wuppertal: Übersicht mit Preisen und Eckdaten →
+                </Link>
+              </p>
+            )}
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {list.map((car) => (
                 <li key={car.id}>
@@ -168,13 +179,15 @@ export default async function FahrzeugePage() {
               ))}
             </ul>
           </section>
-        ))}
+          );
+        })}
 
         <aside aria-label="Ratgeber" className="py-10 border-t border-[var(--border)] max-w-[850px]">
           <h2 className="font-display text-2xl font-extrabold text-brand-tertiary">Entscheidungshilfe</h2>
           <ul className="mt-4 space-y-2">
             <li><Link href="/wissen/volvo-xc60-oder-xc90" className="text-brand-primary font-semibold hover:underline">Volvo XC60 oder XC90 gebraucht: Welches SUV passt?</Link></li>
             <li><Link href="/wissen/volvo-plug-in-hybrid-gebraucht" className="text-brand-primary font-semibold hover:underline">Volvo Plug-in-Hybrid gebraucht kaufen: Worauf achten?</Link></li>
+            <li><Link href="/wissen/volvo-ex30-ex40-gebraucht" className="text-brand-primary font-semibold hover:underline">Volvo EX30 und EX40 gebraucht kaufen: Unterschiede und Checkliste</Link></li>
             <li><Link href="/wissen/gebrauchtwagenkauf" className="text-brand-primary font-semibold hover:underline">Gebrauchtwagen oder Jahreswagen: Unterschiede und Kaufcheck</Link></li>
           </ul>
         </aside>
